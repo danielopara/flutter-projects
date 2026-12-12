@@ -23,7 +23,7 @@ class HabitScreen extends ConsumerWidget {
         AsyncData(:final value) when value.isEmpty => const _EmptyState(),
         AsyncData(:final value) => ListView.builder(
           itemCount: value.length,
-          itemBuilder: (context, index) => const ListTile(),
+          itemBuilder: (context, index) => HabitTile(habit: value[index]),
         ),
         AsyncError(:final error) => Center(
           child: Text('Something went wrong: $error'),

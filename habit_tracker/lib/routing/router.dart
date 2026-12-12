@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
+import 'package:habit_tracker/features/habits/presentation/add_habit_screen.dart';
 import 'package:habit_tracker/features/habits/presentation/habit_screen.dart';
-import 'package:material_ui/material_ui.dart';
 
 final router = GoRouter(
   routes: [
@@ -10,7 +10,7 @@ final router = GoRouter(
       routes: [
         GoRoute(
           path: 'add',
-          builder: (context, state) => const Text('AddHabitScreen'),
+          builder: (context, state) => const AddHabitScreen(),
         ),
       ],
     ),
