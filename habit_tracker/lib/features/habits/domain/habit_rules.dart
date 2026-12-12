@@ -23,7 +23,8 @@ bool isDue(Habit habit, DateTime day) {
   final t = dateOnly(today);
 
   final done = {
-    for (final c in checkIns) {if (c.habitId == habit.id) c.date},
+    for (final c in checkIns)
+      if (c.habitId == habit.id) c.date,
   };
 
   var run = 0;
