@@ -48,21 +48,44 @@ class HabitTile extends ConsumerWidget {
     final due = isDue(habit, today);
     final s = streak(habit, ticks, today);
 
-    return ListTile(
-      title: Text(habit.name),
-      onTap: () => context.push('habit/${habit.id}'),
-      subtitle: Text(
-        due
-            ? '🔥 ${s.current} day streak · best ${s.longest}'
-            : 'Not due today',
+    return Dismissible(
+      key: ValueKey(habit.id),
+      direction: .endToStart,
+      confirmDismiss: (_) => showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text('Delete ${habit.name}?'),
+          content: const Text("Its history will be deleted too"),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Delete'),
+            ),
+          ],
+        ),
       ),
-      trailing: Checkbox(
-        value: doneToday,
-        onChanged: due
-            ? (v) => ref
-                  .read(habitRepositoryProvider)
-                  .setDone(habit.id, today, done: v ?? false)
-            : null,
+      onDismissed: (_) =>
+          ref.read(habitRepositoryProvider).deleteHabit(habit.id),
+      child: ListTile(
+        title: Text(habit.name),
+        onTap: () => context.push('habit/${habit.id}'),
+        subtitle: Text(
+          due
+              ? '🔥 ${s.current} day streak · best ${s.longest}'
+              : 'Not due today',
+        ),
+        trailing: Checkbox(
+          value: doneToday,
+          onChanged: due
+              ? (v) => ref
+                    .read(habitRepositoryProvider)
+                    .setDone(habit.id, today, done: v ?? false)
+              : null,
+        ),
       ),
     );
   }
