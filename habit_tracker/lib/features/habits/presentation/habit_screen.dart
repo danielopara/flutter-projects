@@ -50,6 +50,7 @@ class HabitTile extends ConsumerWidget {
 
     return ListTile(
       title: Text(habit.name),
+      onTap: () => context.push('habit/${habit.id}'),
       subtitle: Text(
         due
             ? '🔥 ${s.current} day streak · best ${s.longest}'
